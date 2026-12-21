@@ -1,0 +1,42 @@
+# AQUA configuration of YOUR Playwright + TypeScript project (copy to <your repo>/.aqua/project.yaml).
+# Replace every <PLACEHOLDER>. Shareable and secret-free: the password is a keychain reference.
+# Stories and test management come from local fakes until the real Jira integration is bound
+# (docs/integrations/jira.md).
+schema_version: 1
+project_id:  wellbeing-hub # lower case, for example myapp
+name: wellbeing-hub
+business_capabilities:
+  - requirement.analysis
+  - test.design
+  - test.automation
+  - test.execution
+  - results.reporting
+  - work.review
+tools:
+  workspace:
+    provider: workspace
+  workItems:
+    provider: fake-workitems
+    settings:
+      fake_workitems_fixtures: fixtures/work-items.json # your stories, see work-items.json
+  testManagement:
+    provider: fake-testmgmt
+    settings:
+      fake_testmgmt_db: .aqua/local/test-management.sqlite
+  testEvidence:
+    provider: fake-testmgmt-evidence
+    settings:
+      fake_testmgmt_db: .aqua/local/test-management.sqlite
+  testExecution:
+    provider: testexec-playwright
+    settings:
+      testexec_project_root: .
+      testexec_base_url: https://jorgecruz-dev.github.io/wellness-hub-proposal/
+      testexec_app_user: luis.ramirez@example.com
+      testexec_app_password_ref: keychain:aqua/wellness-hub/app-password
+environments:
+  local:
+    base_url: https://jorgecruz-dev.github.io/wellness-hub-proposal/
+automation:
+  framework_profile: playwright-ts
+  default_environment: local

@@ -1,0 +1,31 @@
+{
+  "US-001": {
+    "key": "US-001",
+    "type": "story",
+    "summary": "Inicio de sesión con cuenta corporativa en Wellbeing Hub y saludo en el dashboard",
+    "description": "Como empleado (Luis Ramírez) quiero iniciar sesión en Wellbeing Hub con mi cuenta corporativa desde la página principal, para ver mi dashboard personal con un saludo de bienvenida.",
+    "acceptance_criteria": [
+      "AC1: En la página principal (https://jorgecruz-dev.github.io/wellness-hub-proposal/) el botón 'Sign in' lleva a la pantalla 'Sign in to Wellbeing Hub'.",
+      "AC2: En esa pantalla, el botón 'Sign in with your corporate account' lleva a la página 'Sign in' de la cuenta corporativa (Corporate directory).",
+      "AC3: En la página de cuenta corporativa se puede seleccionar al usuario de pruebas 'Luis Ramírez' (luis.ramirez@example.com).",
+      "AC4: Al hacer clic en 'Continue' el usuario regresa a la página principal ya autenticado.",
+      "AC5: El dashboard muestra el saludo 'Hi Luis'."
+    ],
+    "status": "To Do"
+  },
+  "US-002": {
+    "key": "US-002",
+    "type": "story",
+    "summary": "Aumentar la meta semanal de Physical exercise en 50 minutos",
+    "description": "Como empleado (Luis Ramírez) quiero aumentar mi meta semanal de ejercicio físico en 50 minutos, para subir mi nivel de actividad y verlo reflejado en mi progreso.",
+    "acceptance_criteria": [
+      "AC1: Con el usuario 'Luis Ramírez' (luis.ramirez@example.com) se inicia sesión en Wellbeing Hub desde la página principal, usando el flujo corporativo de US-001.",
+      "AC2: Desde el menú, la pestaña 'Physical exercise' muestra la tarjeta 'Weekly goal' con la meta actual de 150 min.",
+      "AC3: En la tarjeta 'Weekly goal' se hace clic en el link 'Change'; se muestra el campo 'Minutes per week' con el valor actual (150) y los botones 'Save' y 'Cancel'.",
+      "AC4: Se cambia el valor de 'Minutes per week' a 200 (meta actual 150 + 50 minutos) y se hace clic en 'Save'.",
+      "AC5: Tras guardar, la tarjeta 'Weekly goal' muestra la meta actualizada a 200 min, con el progreso en formato '130 / 200 min' y '70 minutes to go'.",
+      "AC6: Al recargar la pestaña 'Physical exercise' la meta semanal sigue en 200 min, por lo que el cambio quedó guardado."
+    ],
+    "status": "To Do"
+  }
+}
