@@ -1,0 +1,47 @@
+# AQUA project for the hosted Wellbeing Hub proposal app (Demo Plan DM5c). Shareable and
+# secret-free (C7 ProjectConfig). The app has no password: a placeholder user is picked on the
+# app's simulated sign-in page, so no secret is bound here.
+schema_version: 1
+project_id: proyectopw
+name: ProyectoPW
+business_capabilities:
+  - requirement.analysis
+  - test.design
+  - test.automation
+  - test.execution
+  - results.reporting
+  - work.review
+tools:
+  workspace:
+    provider: workspace
+  workItems:
+    # Offline stand-in until `aqua setup` binds real Jira (project.jira in the answers file).
+    provider: fake-workitems
+    settings:
+      fake_workitems_fixtures: fixtures/work-items.json
+  testManagement:
+    provider: fake-testmgmt
+    settings:
+      fake_testmgmt_db: .aqua/local/test-management.sqlite
+  testEvidence:
+    provider: fake-testmgmt-evidence
+    settings:
+      fake_testmgmt_db: .aqua/local/test-management.sqlite
+  projectDocs:
+    provider: project-docs
+    settings:
+      project_docs_root: .
+      project_docs_dir: docs/aqua
+  testExecution:
+    provider: testexec-playwright
+    settings:
+      testexec_project_root: .
+      testexec_base_url: https://jorgecruz-dev.github.io/wellness-hub-proposal/
+      # A display name shown on the app's sign-in page, not a credential.
+      testexec_app_user: Luis Ramírez
+environments:
+  hosted:
+    base_url: https://jorgecruz-dev.github.io/wellness-hub-proposal/
+automation:
+  framework_profile: playwright-ts-hosted-app
+  default_environment: hosted
