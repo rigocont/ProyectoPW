@@ -1,47 +1,57 @@
-# AQUA project for the hosted Wellbeing Hub proposal app (Demo Plan DM5c). Shareable and
-# secret-free (C7 ProjectConfig). The app has no password: a placeholder user is picked on the
-# app's simulated sign-in page, so no secret is bound here.
-schema_version: 1
-project_id: proyectopw
-name: ProyectoPW
+automation:
+  default_environment: hosted
+  framework_profile: playwright-ts-hosted-app
 business_capabilities:
-  - requirement.analysis
-  - test.design
-  - test.automation
-  - test.execution
-  - results.reporting
-  - work.review
-tools:
-  workspace:
-    provider: workspace
-  workItems:
-    # Offline stand-in until `aqua setup` binds real Jira (project.jira in the answers file).
-    provider: fake-workitems
-    settings:
-      fake_workitems_fixtures: fixtures/work-items.json
-  testManagement:
-    provider: fake-testmgmt
-    settings:
-      fake_testmgmt_db: .aqua/local/test-management.sqlite
-  testEvidence:
-    provider: fake-testmgmt-evidence
-    settings:
-      fake_testmgmt_db: .aqua/local/test-management.sqlite
-  projectDocs:
-    provider: project-docs
-    settings:
-      project_docs_root: .
-      project_docs_dir: docs/aqua
-  testExecution:
-    provider: testexec-playwright
-    settings:
-      testexec_project_root: .
-      testexec_base_url: https://jorgecruz-dev.github.io/wellness-hub-proposal/
-      # A display name shown on the app's sign-in page, not a credential.
-      testexec_app_user: Luis Ramírez
+- requirement.analysis
+- test.design
+- test.automation
+- test.execution
+- results.reporting
+- work.review
 environments:
   hosted:
     base_url: https://jorgecruz-dev.github.io/wellness-hub-proposal/
-automation:
-  framework_profile: playwright-ts-hosted-app
-  default_environment: hosted
+name: ProyectoPW
+project_id: proyectopw
+schema_version: 1
+tools:
+  projectDocs:
+    provider: project-docs
+    settings:
+      project_docs_dir: docs/aqua
+      project_docs_root: .
+  testEvidence:
+    provider: jira-cloud-evidence
+    settings:
+      jira_api_token_ref: keychain:aqua/proyectopw/jira-api-token
+      jira_projects_filter: KAN
+      jira_test_execution_type: Tarea
+      jira_test_issue_type: Tarea
+      jira_url: https://aqua-tcoe-ai.atlassian.net
+      jira_username: rigonzalezisc@outlook.com
+  testExecution:
+    provider: testexec-playwright
+    settings:
+      testexec_app_user: Luis Ramírez
+      testexec_base_url: https://jorgecruz-dev.github.io/wellness-hub-proposal/
+      testexec_project_root: .
+  testManagement:
+    provider: jira-cloud-testmgmt
+    settings:
+      jira_api_token_ref: keychain:aqua/proyectopw/jira-api-token
+      jira_projects_filter: KAN
+      jira_test_execution_type: Tarea
+      jira_test_issue_type: Tarea
+      jira_url: https://aqua-tcoe-ai.atlassian.net
+      jira_username: rigonzalezisc@outlook.com
+  workItems:
+    provider: jira-cloud
+    settings:
+      jira_api_token_ref: keychain:aqua/proyectopw/jira-api-token
+      jira_projects_filter: KAN
+      jira_test_execution_type: Tarea
+      jira_test_issue_type: Tarea
+      jira_url: https://aqua-tcoe-ai.atlassian.net
+      jira_username: rigonzalezisc@outlook.com
+  workspace:
+    provider: workspace
