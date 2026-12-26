@@ -43,10 +43,10 @@ export const test = base.extend<{ seededDefect: void }>({
 
 /**
  * Signs in through the app's simulated corporate sign-in. There is no password: the test user
- * is picked by its display name from AQUA_APP_USER (for example "Luis Ramírez").
+ * is picked by its display name: the one passed in, or else AQUA_APP_USER (for example
+ * "Luis Ramírez").
  */
-export async function signIn(page: Page): Promise<void> {
-  const user = process.env.AQUA_APP_USER;
+export async function signIn(page: Page, user = process.env.AQUA_APP_USER): Promise<void> {
   if (!user) {
     throw new Error("AQUA_APP_USER is not set");
   }
